@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Your Journey | Amazing Trips and Vacations</title>
+    <!-- Use Tailwind CSS for a modern, responsive UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS.js for Scroll Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <style>
+        /* Custom CSS for a more polished look and glassmorphism effect */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d1a; /* Dark slate for the background */
+            color: #e2e8f0;
+        }
+
+        /* The video container is now part of the hero section, not fixed to the viewport */
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -2;
+            background-color: #0d0d1a; /* Fallback for no video */
+        }
+
+        .video-container video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            /* No opacity transition needed for the new looping method */
+        }
+        
+        /* New parallax effect for the video */
+        .parallax-video {
+            transition: transform 0.1s linear;
+        }
+        
+        /* Hero overlay is removed for a cleaner look */
+        .hero-overlay {
+            position: relative;
+            z-index: -1;
+            height: 100vh; /* Ensures the overlay covers the full viewport height */
+        }
+        
+        .glow-effect {
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .gradient-text-blue-pink {
+            background-image: linear-gradient(90deg, #3b82f6, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-purple-pink {
+            background-image: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gradient-shift {
+            background-size: 200% 100%;
+            background-image: linear-gradient(45deg, #3b82f6, #f472b6, #3b82f6);
+            transition: background-position 0.4s ease-in-out;
+        }
+        .btn-gradient-shift:hover {
+            background-position: -100% 0;
+        }
+
+        /* Upgraded Glassmorphism Effect for cards and search box */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease-in-out;
+        }
+        /* New hover effect for glass cards */
+        .glass-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2), 0 5px 10px rgba(236, 72, 153, 0.2);
+        }
+
+        /* Search Section with solid color background instead of an image */
+        .search-section-bg {
+            background-color: #1e293b;
+            position: relative;
+        }
+        
+        /* Image zoom effect on hover for card images */
+        .card-image-zoom {
+            transition: transform 0.3s ease-in-out;
+        }
+        .group:hover .card-image-zoom {
+            transform: scale(1.1);
+        }
+        
+        /* Mobile video replacement */
+        @media (max-width: 768px) {
+            .video-container video {
+                display: none;
+            }
+            .video-container {
+                background-image: url('https://placehold.co/1920x1080/0d0d1a/FFF?text=Loading%20Image');
+                background-size: cover;
+                background-position: center;
+            }
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+
+        /* Blog Section */
+        .blog-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2), 0 5px 10px rgba(236, 72, 153, 0.2);
+        }
+
+        /* New: Styles for the permanent navbar background */
+        .nav-scrolled {
+            background-color: rgba(13, 13, 26, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- UPDATED: Sleeker Sticky Navigation Bar with permanent background -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out py-2 nav-scrolled" id="main-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo with a nice effect -->
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-pink-500 bg-clip-text text-transparent transform scale-y-110">
+                        Make My Journey
+                    </h1>
+                </div>
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex flex-grow justify-center space-x-8 text-white font-medium">
+                    <a href="#search-section" class="nav-link hover:text-blue-400 transition-colors duration-300 relative group">
+                        <i class="fa-solid fa-plane-departure mr-2"></i>Flights
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-pink-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+                    </a>
+                    <a href="#packages-section" class="nav-link hover:text-blue-400 transition-colors duration-300 relative group">
+                        <i class="fa-solid fa-suitcase mr-2"></i>Packages
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-pink-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+                    </a>
+                    <a href="#about-us-section" class="nav-link hover:text-blue-400 transition-colors duration-300 relative group">
+                        <i class="fa-solid fa-info-circle mr-2"></i>About Us
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-pink-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+                    </a>
+                </div>
+                <!-- Right-side Buttons & User Info -->
+                <div class="flex items-center space-x-4">
+                    <!-- Wishlist button is more prominent and stylish -->
+                    <button id="show-wishlist-btn" class="py-2 px-4 rounded-full font-bold text-sm text-white transition-all transform hover:scale-105 btn-gradient-shift">
+                        <i class="fa-solid fa-heart mr-1"></i> Wishlist (<span id="wishlist-count">0</span>)
+                    </button>
+                    <!-- User ID display now has a smaller text size -->
+                    <div class="text-xs text-slate-400" id="user-id-display" style="display: none;"></div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl hover:text-pink-400 focus:outline-none" id="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden bg-gray-900 bg-opacity-90 backdrop-blur-md" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#search-section" class="block py-2 px-3 rounded-md text-base font-medium text-white hover:bg-slate-700">Flights</a>
+                <a href="#packages-section" class="block py-2 px-3 rounded-md text-base font-medium text-white hover:bg-slate-700">Packages</a>
+                <a href="#about-us-section" class="block py-2 px-3 rounded-md text-base font-medium text-white hover:bg-slate-700">About Us</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section with Background Video -->
+    <section class="relative h-screen flex flex-col items-center justify-center text-center p-4">
+        <!-- Background Video is now inside this section -->
+        <div class="video-container">
+            <!-- Added the `loop` attribute back as the JS handles the smooth transition. -->
+            <video id="hero-video" autoplay muted playsinline poster="https://placehold.co/1920x1080/0f172a/FFF?text=Loading%20Video" class="parallax-video">
+                <source src="https://cdn.pixabay.com/video/2023/04/04/157319-814718085_large.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="hero-content relative z-10 flex flex-col items-center justify-center p-4">
+            <header class="text-center" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold glow-effect">
+                    <span class="gradient-text-blue-pink">Turn Dreams Into Destinations</span>
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl max-w-2xl mx-auto text-slate-200">
+                    Find and book the perfect vacation with ease.
+                </p>
+                <!-- Corrected 'Get Started' button with working smooth scroll -->
+                <a href="#search-section" class="inline-block mt-8 py-3 px-8 rounded-full font-bold text-lg text-white transition-all transform hover:scale-105 btn-gradient-shift">
+                    Get Started
+                </a>
+            </header>
+        </div>
+    </section>
+
+    <!-- Main Content Sections with solid background -->
+    <main class="relative z-10 bg-slate-900">
+        <!-- The new search bar section with solid color background -->
+        <section id="search-section" class="py-16 px-4 mb-20 md:py-24 search-section-bg">
+            <div class="max-w-6xl mx-auto p-4 shadow-2xl glass-card rounded-2xl relative z-10" data-aos="zoom-in" data-aos-delay="200">
+                <h2 class="text-center text-3xl font-bold mb-6 gradient-text-purple-pink">Find Your Next Adventure</h2>
+                <form id="search-form" class="p-2 flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-2">
+                    <!-- Destination Input -->
+                    <div class="relative w-full md:w-2/5">
+                        <label for="destination" class="block text-left text-sm font-semibold text-slate-300 md:hidden">Destination</label>
+                        <input type="text" id="destination" placeholder="Destination" class="w-full h-10 p-2 rounded-xl bg-slate-700/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <ul id="destination-suggestions" class="absolute z-10 w-full bg-slate-800/90 rounded-b-xl shadow-lg mt-1 hidden"></ul>
+                    </div>
+                    <!-- Check-in Date -->
+                    <div class="w-full md:w-1/5">
+                        <label for="checkin" class="block text-left text-sm font-semibold text-slate-300 md:hidden">Check-in</label>
+                        <input type="date" id="checkin" class="w-full h-10 p-2 rounded-xl bg-slate-700/50 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                    </div>
+                    <!-- Guests Selector -->
+                    <div class="relative w-full md:w-1/5">
+                        <label for="guests" class="block text-left text-sm font-semibold text-slate-300 md:hidden">Guests</label>
+                        <div id="guest-selector" class="w-full h-10 p-2 rounded-xl bg-slate-700/50 text-white cursor-pointer select-none flex items-center">
+                            <span id="guest-summary">1 Adult</span>
+                        </div>
+                        <div id="guest-dropdown" class="absolute top-full mt-2 z-10 w-full bg-slate-800/90 rounded-xl shadow-lg p-4 hidden">
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Adults</span>
+                                <div class="flex space-x-2">
+                                    <button type="button" class="adults-btn-minus w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600">-</button>
+                                    <span id="adults-count" class="w-6 text-center">1</span>
+                                    <button type="button" class="adults-btn-plus w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Children</span>
+                                <div class="flex space-x-2">
+                                    <button type="button" class="children-btn-minus w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600">-</button>
+                                    <span id="children-count" class="w-6 text-center">0</span>
+                                    <button type="button" class="children-btn-plus w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Rooms</span>
+                                <div class="flex space-x-2">
+                                    <button type="button" class="rooms-btn-minus w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600">-</button>
+                                    <span id="rooms-count" class="w-6 text-center">1</span>
+                                    <button type="button" class="rooms-btn-plus w-8 h-8 rounded-full bg-slate-700 hover:bg-slate-600">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Search Button -->
+                    <button type="submit" class="w-full md:w-auto md:flex-none h-10 px-4 rounded-xl font-bold text-sm text-white transition-all transform hover:scale-105 btn-gradient-shift">
+                        <i class="fa-solid fa-search md:hidden"></i>
+                        <span class="hidden md:inline">Search</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Popular Destinations Section with improved grid and hover effects -->
+        <section id="destinations-section" class="mt-16 text-center px-4" data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-3xl sm:text-4xl font-bold gradient-text-purple-pink pt-10 pb-6">Popular Destinations</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 (Wrapped in a group for hover effect) -->
+                <div class="group rounded-xl overflow-hidden shadow-lg glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Paris Image -->
+                    <img src="https://cdn.pixabay.com/photo/2017/01/03/22/00/tower-1950742_1280.jpg" alt="Paris, France" class="w-full h-48 object-cover card-image-zoom">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-white">Paris, France</h3>
+                        <p class="text-sm text-slate-300 mt-1">Experience the city of love and lights.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Bali Image -->
+                    <img src="https://cdn.pixabay.com/photo/2023/05/04/02/24/bali-7969001_1280.jpg" alt="Bali, Indonesia" class="w-full h-48 object-cover card-image-zoom">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-white">Bali, Indonesia</h3>
+                        <p class="text-sm text-slate-300 mt-1">Relax on pristine beaches and explore lush jungles.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <!-- Tokyo Image -->
+                    <img src="https://cdn.pixabay.com/photo/2025/05/16/09/16/imperial-palace-tokyo-9603413_1280.jpg" alt="Tokyo, Japan" class="w-full h-48 object-cover card-image-zoom">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-white">Tokyo, Japan</h3>
+                        <p class="text-sm text-slate-300 mt-1">Dive into a vibrant mix of tradition and modernity.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <!-- Cairo Image (updated to a more suitable one) -->
+                    <img src="https://cdn.pixabay.com/photo/2020/11/22/19/19/louvre-5767708_1280.jpg" alt="Cairo, Egypt" class="w-full h-48 object-cover card-image-zoom">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-white">Cairo, Egypt</h3>
+                        <p class="text-sm text-slate-300 mt-1">Uncover ancient wonders and historical marvels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Packages Section with new background overlay -->
+        <section id="packages-section" class="relative bg-gradient-to-b from-black/60 via-gray-900/80 to-black/95 py-16 px-4 mt-16" data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-3xl sm:text-4xl font-bold gradient-text-purple-pink pt-10 pb-6 text-center">Featured Packages</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package Card 1 -->
+                <div class="rounded-xl p-6 shadow-lg glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Updated with Beach Resort image -->
+                    <img src="https://cdn.pixabay.com/photo/2021/08/01/12/58/beach-6514331_1280.jpg" alt="Beach Resort Package" class="w-full h-52 object-cover rounded-xl mb-4 card-image-zoom">
+                    <h3 class="font-bold text-xl text-white">Luxury Beach Escape</h3>
+                    <p class="text-sm text-slate-300 mt-2">A 7-day all-inclusive trip to the beautiful Maldives.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-lg font-bold text-pink-400">$2,500</span>
+                        <button class="py-2 px-4 rounded-full font-bold text-sm text-white transition-all transform hover:scale-105 btn-gradient-shift add-to-wishlist" data-package='{"id": "pkg-1", "name": "Luxury Beach Escape", "price": 2500, "image": "https://cdn.pixabay.com/photo/2021/08/01/12/58/beach-6514331_1280.jpg"}'>Add to Wishlist</button>
+                    </div>
+                </div>
+                <!-- Package Card 2 -->
+                <div class="rounded-xl p-6 shadow-lg glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Updated with Mountain Adventure image -->
+                    <img src="https://cdn.pixabay.com/photo/2016/09/19/22/46/lake-1681485_1280.jpg" alt="Mountain Adventure Package" class="w-full h-52 object-cover rounded-xl mb-4 card-image-zoom">
+                    <h3 class="font-bold text-xl text-white">Mountain Adventure Trip</h3>
+                    <p class="text-sm text-slate-300 mt-2">Explore the Swiss Alps with this 5-day trekking package.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-lg font-bold text-pink-400">$1,800</span>
+                        <button class="py-2 px-4 rounded-full font-bold text-sm text-white transition-all transform hover:scale-105 btn-gradient-shift add-to-wishlist" data-package='{"id": "pkg-2", "name": "Mountain Adventure Trip", "price": 1800, "image": "https://cdn.pixabay.com/photo/2016/09/19/22/46/lake-1681485_1280.jpg"}'>Add to Wishlist</button>
+                    </div>
+                </div>
+                <!-- Package Card 3 -->
+                <div class="rounded-xl p-6 shadow-lg glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <!-- Updated with City Break image -->
+                    <img src="https://cdn.pixabay.com/photo/2018/07/24/16/17/bremen-3559516_1280.jpg" alt="City Break Package" class="w-full h-52 object-cover rounded-xl mb-4 card-image-zoom">
+                    <h3 class="font-bold text-xl text-white">Urban City Break</h3>
+                    <p class="text-sm text-slate-300 mt-2">A 3-day exploration of New York City's famous landmarks.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-lg font-bold text-pink-400">$950</span>
+                        <button class="py-2 px-4 rounded-full font-bold text-sm text-white transition-all transform hover:scale-105 btn-gradient-shift add-to-wishlist" data-package='{"id": "pkg-3", "name": "Urban City Break", "price": 950, "image": "https://cdn.pixabay.com/photo/2018/07/24/16/17/bremen-3559516_1280.jpg"}'>Add to Wishlist</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Button -->
+            <div class="text-center mt-12" data-aos="zoom-in" data-aos-delay="400">
+              <a href="#" class="inline-block px-8 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold shadow-xl hover:scale-105 transition-transform">
+                Explore More Packages
+              </a>
+            </div>
+        </section>
+
+        <!-- New: Blog Section -->
+        <section id="blog-section" class="mt-16 text-center px-4" data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-3xl sm:text-4xl font-bold gradient-text-purple-pink pt-10 pb-6">Travel Blog & Guides</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post Card 1 -->
+                <div class="glass-card rounded-xl overflow-hidden shadow-lg blog-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://cdn.pixabay.com/photo/2022/04/12/18/00/europe-7128531_1280.jpg" alt="Blog Post Image" class="w-full h-48 object-cover">
+                    <div class="p-5 text-left">
+                        <p class="text-sm text-slate-400 mb-1">June 2, 2025</p>
+                        <h3 class="font-bold text-xl text-white">The Ultimate Guide to Backpacking Europe</h3>
+                        <p class="text-sm text-slate-300 mt-2">Discover the best routes, budget tips, and hidden gems for an unforgettable European adventure.</p>
+                    </div>
+                </div>
+                <!-- Blog Post Card 2 -->
+                <div class="glass-card rounded-xl overflow-hidden shadow-lg blog-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://cdn.pixabay.com/photo/2014/10/10/19/33/beach-483868_1280.jpg" alt="Blog Post Image" class="w-full h-48 object-cover">
+                    <div class="p-5 text-left">
+                        <p class="text-sm text-slate-400 mb-1">May 18, 2025</p>
+                        <h3 class="font-bold text-xl text-white">Top 10 Must-Visit Beaches in Southeast Asia</h3>
+                        <p class="text-sm text-slate-300 mt-2">From crystal-clear waters to pristine white sands, find your perfect beach paradise.</p>
+                    </div>
+                </div>
+                <!-- Blog Post Card 3 -->
+                <div class="glass-card rounded-xl overflow-hidden shadow-lg blog-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://cdn.pixabay.com/photo/2020/04/22/20/05/wadi-rum-5079834_1280.jpg" alt="Blog Post Image" class="w-full h-48 object-cover">
+                    <div class="p-5 text-left">
+                        <p class="text-sm text-slate-400 mb-1">April 25, 2025</p>
+                        <h3 class="font-bold text-xl text-white">Your First Safari: What to Expect and How to Prepare</h3>
+                        <p class="text-sm text-slate-300 mt-2">A comprehensive guide to planning and enjoying your first thrilling safari experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials-section" class="mt-16 text-center px-4" data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-3xl sm:text-4xl font-bold gradient-text-purple-pink pt-10 pb-6">What Our Customers Say</h2>
+            <div class="flex space-x-4 overflow-x-auto p-4 md:p-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-card rounded-xl p-6 shadow-lg flex-none w-80" data-aos="fade-in" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/60x60/1e293b/FFF?text=AH" alt="Customer Avatar" class="rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-lg">Ananya H.</p>
+                            <div class="text-sm text-yellow-400">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">"The best travel experience I've ever had! The booking process was so smooth and the support team was fantastic."</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="glass-card rounded-xl p-6 shadow-lg flex-none w-80" data-aos="fade-in" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/60x60/1e293b/FFF?text=PH" alt="Customer Avatar" class="rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-lg">Priyu H.</p>
+                            <div class="text-sm text-yellow-400">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">"Found a great deal on a last-minute flight. The website is incredibly easy to use and navigate."</p>
+                </div>
+                  <!-- Testimonial 3 -->
+                <div class="glass-card rounded-xl p-6 shadow-lg flex-none w-80" data-aos="fade-in" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/60x60/1e293b/FFF?text=DK" alt="Customer Avatar" class="rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-lg">Dimple K.</p>
+                            <div class="text-sm text-yellow-400">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">"I highly recommend Make My Journey for anyone looking for a hassle-free vacation. The packages are top-notch!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Signals Section -->
+        <section id="partners-section" class="mt-16 text-center px-4" data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-3xl sm:text-4xl font-bold gradient-text-blue-pink pt-10 pb-6">Trusted by Partners Worldwide</h2>
+            <div class="flex flex-wrap justify-center items-center gap-8">
+                <img src="https://placehold.co/150x60/1e293b/FFF?text=Booking.com" alt="Booking.com Logo" class="h-10 grayscale opacity-70 hover:opacity-100 transition-opacity duration-300">
+                <img src="https://placehold.co/150x60/1e293b/FFF?text=Airbnb" alt="Airbnb Logo" class="h-10 grayscale opacity-70 hover:opacity-100 transition-opacity duration-300">
+                <img src="https://placehold.co/150x60/1e293b/FFF?text=Emirates" alt="Emirates Logo" class="h-10 grayscale opacity-70 hover:opacity-100 transition-opacity duration-300">
+                <img src="https://placehold.co/150x60/1e293b/FFF?text=Tripadvisor" alt="Tripadvisor Logo" class="h-10 grayscale opacity-70 hover:opacity-100 transition-opacity duration-300">
+            </div>
+        </section>
+
+        <!-- Our Services Section -->
+        <section id="about-us-section" class="mt-16 text-center px-4" data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-3xl sm:text-4xl font-bold gradient-text-purple-pink pt-10 pb-6">Why Choose Us?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <div class="rounded-xl p-6 shadow-lg glass-card" data-aos="fade-in" data-aos-delay="100">
+                    <h3 class="font-bold text-xl text-white">Best Price Guarantee</h3>
+                    <p class="text-sm text-slate-300 mt-2">Find the lowest prices on flights and hotels. We guarantee it!</p>
+                </div>
+                <div class="rounded-xl p-6 shadow-lg glass-card" data-aos="fade-in" data-aos-delay="200">
+                    <h3 class="font-bold text-xl text-white">24/7 Support</h3>
+                    <p class="text-sm text-slate-300 mt-2">Our dedicated team is always here to assist you, day or night.</p>
+                </div>
+                <div class="rounded-xl p-6 shadow-lg glass-card" data-aos="fade-in" data-aos-delay="300">
+                    <h3 class="font-bold text-xl text-white">Easy Booking</h3>
+                    <p class="text-sm text-slate-300 mt-2">Our simple and intuitive platform makes booking your trip a breeze.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-center py-6 text-slate-400 text-sm">
+        <p>&copy; 2025 Make Your Journey. All rights reserved.</p>
+    </footer>
+
+    <!-- Modals for search results and wishlist -->
+    <div id="search-results-modal" class="modal-overlay hidden">
+        <div class="modal-content text-left">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-white">Search Results</h3>
+                <button class="modal-close-btn text-white text-3xl">&times;</button>
+            </div>
+            <div id="search-results-container">
+                <!-- Search results will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="wishlist-modal" class="modal-overlay hidden">
+        <div class="modal-content text-left">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-white">My Wishlist</h3>
+                <button class="modal-close-btn text-white text-3xl">&times;</button>
+            </div>
+            <div id="wishlist-container">
+                <!-- Wishlist items will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- All JavaScript for dynamic features -->
+    <!-- Firebase Libraries -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables for Firebase and app ID
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // Check if Firebase config is available before initializing
+        if (Object.keys(firebaseConfig).length > 0) {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+
+            // Function to sign in the user
+            const signInUser = async () => {
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                        console.log("Signed in with custom token.");
+                    } else {
+                        await signInAnonymously(auth);
+                        console.log("Signed in anonymously.");
+                    }
+                } catch (error) {
+                    console.error("Firebase Auth Error:", error);
+                }
+            };
+            
+            // Listen for auth state changes and handle user data
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    console.log("User is authenticated:", user.uid);
+                    // Display the full user ID with a smaller font
+                    document.getElementById('user-id-display').textContent = `User ID: ${user.uid}`;
+                    document.getElementById('user-id-display').style.display = 'block';
+
+                    // Set up the real-time listener for the wishlist
+                    setupWishlistListener(db, user.uid);
+                } else {
+                    console.log("No user is signed in.");
+                    document.getElementById('user-id-display').style.display = 'none';
+                }
+            });
+
+            // Call the sign-in function on page load
+            signInUser();
+
+            // Function to add a package to the Firestore wishlist
+            const addToWishlist = async (packageData) => {
+                const user = auth.currentUser;
+                if (!user) {
+                    console.error("No user authenticated. Cannot add to wishlist.");
+                    return;
+                }
+                const wishlistRef = collection(db, `artifacts/${appId}/users/${user.uid}/wishlist`);
+                try {
+                    // Check if the item already exists to prevent duplicates
+                    const q = query(wishlistRef, where("id", "==", packageData.id));
+                    const querySnapshot = await getDocs(q);
+                    
+                    if (querySnapshot.empty) {
+                        await addDoc(wishlistRef, packageData);
+                        console.log("Package added to wishlist!");
+                    } else {
+                        console.log("Package is already in the wishlist.");
+                    }
+                } catch (error) {
+                    console.error("Error adding package to wishlist:", error);
+                }
+            };
+
+            // Set up a real-time listener for the wishlist
+            const setupWishlistListener = (db, userId) => {
+                const wishlistRef = collection(db, `artifacts/${appId}/users/${userId}/wishlist`);
+                onSnapshot(wishlistRef, (snapshot) => {
+                    const wishlistContainer = document.getElementById('wishlist-container');
+                    const wishlistCount = document.getElementById('wishlist-count');
+                    const wishlistItems = [];
+                    snapshot.forEach((doc) => {
+                        wishlistItems.push({ id: doc.id, ...doc.data() });
+                    });
+                    
+                    // Update the count in the nav bar
+                    wishlistCount.textContent = wishlistItems.length;
+
+                    // Display the items in the wishlist modal
+                    if (wishlistItems.length > 0) {
+                        wishlistContainer.innerHTML = wishlistItems.map(item => `
+                            <div class="flex items-center space-x-4 p-4 border-b border-gray-700 last:border-b-0">
+                                <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                                <div>
+                                    <h4 class="font-bold text-lg">${item.name}</h4>
+                                    <p class="text-pink-400 font-semibold">$${item.price}</p>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        wishlistContainer.innerHTML = '<p class="text-center text-slate-400">Your wishlist is empty.</p>';
+                    }
+                });
+            };
+
+            // Add event listeners to "Add to Wishlist" buttons
+            document.querySelectorAll('.add-to-wishlist').forEach(button => {
+                button.addEventListener('click', () => {
+                    const packageData = JSON.parse(button.dataset.package);
+                    addToWishlist(packageData);
+                });
+            });
+        } else {
+            console.error("Firebase config is missing. Firestore and Auth will not be available.");
+        }
+    </script>
+    <script>
+        // Main JavaScript file for the rest of the site functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize AOS.js for scrolling animations
+            AOS.init({
+                once: true // animations only happen once
+            });
+            
+            // Toggle mobile menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            // Also close menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // --- Modal Logic ---
+            const searchModal = document.getElementById('search-results-modal');
+            const wishlistModal = document.getElementById('wishlist-modal');
+            const searchModalCloseBtns = searchModal.querySelectorAll('.modal-close-btn');
+            const wishlistModalCloseBtns = wishlistModal.querySelectorAll('.modal-close-btn');
+            const showWishlistBtn = document.getElementById('show-wishlist-btn');
+
+            const showModal = (modal) => {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.add('open'), 10); // Use a timeout for transition
+            };
+            const hideModal = (modal) => {
+                modal.classList.remove('open');
+                setTimeout(() => modal.classList.add('hidden'), 300); // Wait for transition to finish
+            };
+
+            searchModalCloseBtns.forEach(btn => btn.addEventListener('click', () => hideModal(searchModal)));
+            wishlistModalCloseBtns.forEach(btn => btn.addEventListener('click', () => hideModal(wishlistModal)));
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === searchModal) hideModal(searchModal);
+                if (e.target === wishlistModal) hideModal(wishlistModal);
+            });
+
+            // Show wishlist modal on button click
+            if (showWishlistBtn) {
+                 showWishlistBtn.addEventListener('click', () => {
+                    showModal(wishlistModal);
+                });
+            }
+
+
+            // --- Parallax Effect for Background Video ---
+            const videoElement = document.querySelector('.parallax-video');
+            if (videoElement) {
+                window.addEventListener('scroll', () => {
+                    // Check if scroll is within the hero section's bounds
+                    const heroSection = document.querySelector('section');
+                    const heroBottom = heroSection.getBoundingClientRect().bottom;
+                    if (heroBottom > 0) {
+                        const scrollY = window.scrollY;
+                        videoElement.style.transform = `translate(-50%, calc(-50% + ${scrollY * 0.25}px))`;
+                    }
+                });
+            }
+
+            // --- Seamless Video Loop ---
+            const video = document.getElementById('hero-video');
+            if (video) {
+                video.addEventListener('timeupdate', () => {
+                    // Check if the video is nearing its end (e.g., last 0.1 seconds)
+                    const remainingTime = video.duration - video.currentTime;
+                    if (remainingTime <= 0.1) {
+                        // Use fastSeek to jump back to the start
+                        video.fastSeek(0);
+                    }
+                });
+            }
+
+            // --- Smooth Scroll for "Get Started" and Navbar Links ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // --- Autocomplete for Destination Input ---
+            const destinations = ["London, UK", "Paris, France", "Tokyo, Japan", "New York, USA", "Sydney, Australia", "Rome, Italy", "Dubai, UAE", "Bali, Indonesia"];
+            const destinationInput = document.getElementById('destination');
+            const suggestionsList = document.getElementById('destination-suggestions');
+
+            destinationInput.addEventListener('input', () => {
+                const query = destinationInput.value.toLowerCase();
+                suggestionsList.innerHTML = '';
+                if (query.length > 0) {
+                    const filtered = destinations.filter(dest => dest.toLowerCase().includes(query));
+                    if (filtered.length > 0) {
+                        suggestionsList.classList.remove('hidden');
+                        filtered.forEach(dest => {
+                            const li = document.createElement('li');
+                            li.textContent = dest;
+                            li.classList.add('p-3', 'cursor-pointer', 'hover:bg-slate-700/80');
+                            li.addEventListener('click', () => {
+                                destinationInput.value = dest;
+                                suggestionsList.classList.add('hidden');
+                            });
+                            suggestionsList.appendChild(li);
+                        });
+                    } else {
+                        suggestionsList.classList.add('hidden');
+                    }
+                } else {
+                    suggestionsList.classList.add('hidden');
+                }
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!destinationInput.contains(e.target) && !suggestionsList.contains(e.target)) {
+                    suggestionsList.classList.add('hidden');
+                }
+            });
+
+            // --- Dynamic Guest Selector ---
+            const guestSelector = document.getElementById('guest-selector');
+            const guestDropdown = document.getElementById('guest-dropdown');
+            const guestSummary = document.getElementById('guest-summary');
+            
+            const adultsCount = document.getElementById('adults-count');
+            const childrenCount = document.getElementById('children-count');
+            const roomsCount = document.getElementById('rooms-count');
+
+            guestSelector.addEventListener('click', (e) => {
+                e.stopPropagation();
+                guestDropdown.classList.toggle('hidden');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!guestSelector.contains(e.target) && !guestDropdown.contains(e.target)) {
+                    guestDropdown.classList.add('hidden');
+                }
+            });
+
+            const updateGuestSummary = () => {
+                const adults = parseInt(adultsCount.textContent);
+                const children = parseInt(childrenCount.textContent);
+                const rooms = parseInt(roomsCount.textContent);
+                let summaryText = `${adults} Adult${adults !== 1 ? 's' : ''}`;
+                if (children > 0) summaryText += `, ${children} Child${children !== 1 ? 's' : ''}`;
+                summaryText += `, ${rooms} Room${rooms !== 1 ? 's' : ''}`;
+                guestSummary.textContent = summaryText;
+            };
+
+            guestDropdown.addEventListener('click', (e) => {
+                const target = e.target;
+                let countSpan;
+                let minCount;
+                let maxCount;
+
+                if (target.classList.contains('adults-btn-plus')) {
+                    countSpan = adultsCount;
+                    maxCount = 10;
+                    if (parseInt(countSpan.textContent) < maxCount) countSpan.textContent = parseInt(countSpan.textContent) + 1;
+                } else if (target.classList.contains('adults-btn-minus')) {
+                    countSpan = adultsCount;
+                    minCount = 1;
+                    if (parseInt(countSpan.textContent) > minCount) countSpan.textContent = parseInt(countSpan.textContent) - 1;
+                } else if (target.classList.contains('children-btn-plus')) {
+                    countSpan = childrenCount;
+                    maxCount = 10;
+                    if (parseInt(countSpan.textContent) < maxCount) countSpan.textContent = parseInt(countSpan.textContent) + 1;
+                } else if (target.classList.contains('children-btn-minus')) {
+                    countSpan = childrenCount;
+                    minCount = 0;
+                    if (parseInt(countSpan.textContent) > minCount) countSpan.textContent = parseInt(countSpan.textContent) - 1;
+                } else if (target.classList.contains('rooms-btn-plus')) {
+                    countSpan = roomsCount;
+                    maxCount = 5;
+                    if (parseInt(countSpan.textContent) < maxCount) countSpan.textContent = parseInt(countSpan.textContent) + 1;
+                } else if (target.classList.contains('rooms-btn-minus')) {
+                    countSpan = roomsCount;
+                    minCount = 1;
+                    if (parseInt(countSpan.textContent) > minCount) countSpan.textContent = parseInt(countSpan.textContent) - 1;
+                }
+                updateGuestSummary();
+            });
+
+            // --- Simulated Search API Call ---
+            const searchForm = document.getElementById('search-form');
+            const searchResultsContainer = document.getElementById('search-results-container');
+            const searchResultsModal = document.getElementById('search-results-modal');
+
+            searchForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Show a loading state
+                searchResultsContainer.innerHTML = `<div class="text-center py-8">
+                    <i class="fa-solid fa-plane animate-pulse text-4xl text-blue-400"></i>
+                    <p class="mt-4">Searching for results...</p>
+                </div>`;
+                showModal(searchResultsModal);
+
+                // Simulate an API call with a delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                const dummyResults = {
+                    flights: [
+                        { airline: "Global Airlines", price: 350, date: "June 25, 2025" },
+                        { airline: "Horizon Air", price: 420, date: "June 25, 2025" },
+                    ],
+                    hotels: [
+                        { name: "Ocean View Resort", price: 180, rating: 5 },
+                        { name: "Urban City Inn", price: 120, rating: 4 },
+                    ]
+                };
+
+                let resultsHtml = '';
+                if (dummyResults.flights.length > 0) {
+                    resultsHtml += `<h4 class="text-xl font-bold mt-4 mb-2">Flights</h4>`;
+                    resultsHtml += dummyResults.flights.map(flight => `
+                        <div class="glass-card p-4 rounded-xl mb-4">
+                            <p class="font-bold">${flight.airline}</p>
+                            <p class="text-sm text-slate-400">Price: <span class="text-pink-400 font-semibold">$${flight.price}</span></p>
+                            <p class="text-xs text-slate-500">Date: ${flight.date}</p>
+                        </div>
+                    `).join('');
+                }
+
+                if (dummyResults.hotels.length > 0) {
+                    resultsHtml += `<h4 class="text-xl font-bold mt-4 mb-2">Hotels</h4>`;
+                    resultsHtml += dummyResults.hotels.map(hotel => `
+                        <div class="glass-card p-4 rounded-xl mb-4">
+                            <p class="font-bold">${hotel.name}</p>
+                            <p class="text-sm text-slate-400">Price: <span class="text-pink-400 font-semibold">$${hotel.price}/night</span></p>
+                            <p class="text-xs text-yellow-400">${'★'.repeat(hotel.rating)}</p>
+                        </div>
+                    `).join('');
+                }
+
+                searchResultsContainer.innerHTML = resultsHtml;
+            });
+            
+            // --- Removed: Navbar background change on scroll listener ---
+        });
+    </script>
+</body>
+</html>
